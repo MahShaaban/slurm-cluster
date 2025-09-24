@@ -46,6 +46,12 @@ RUN chmod +x /usr/local/bin/nextflow
 
 EXPOSE 6817 6818 6819 3306 
 
+RUN apt-get install -y language-pack-en-base
+
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US
+ENV LC_ALL=en_US.UTF-8
+
 COPY --chown=1000:1000 --chmod=755 docker-entrypoint.sh /etc/slurm-llnl/docker-entrypoint.sh
 WORKDIR /home/admin
 ENTRYPOINT ["sh", "/etc/slurm-llnl/docker-entrypoint.sh"]
