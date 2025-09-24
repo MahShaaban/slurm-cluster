@@ -1,6 +1,7 @@
 services:
   slurmjupyter:
         image: rancavil/slurm-jupyter:19.05.5-1
+        build: jupyter
         hostname: slurmjupyter
         user: admin
         volumes:
@@ -9,6 +10,7 @@ services:
                 - 8888:8888
   slurmmaster:
         image: rancavil/slurm-master:19.05.5-1
+        build: master
         hostname: slurmmaster
         user: admin
         volumes:
@@ -21,6 +23,7 @@ services:
                 - 6819:6819
   slurmnode1:
         image: rancavil/slurm-node:19.05.5-1
+        build: node
         hostname: slurmnode1
         user: admin
         volumes:
@@ -32,6 +35,7 @@ services:
                 - slurmmaster
   slurmnode2:
         image: rancavil/slurm-node:19.05.5-1
+        build: node
         hostname: slurmnode2
         user: admin
         volumes:
@@ -43,6 +47,7 @@ services:
                 - slurmmaster
   slurmnode3:
         image: rancavil/slurm-node:19.05.5-1
+        build: node
         hostname: slurmnode3
         user: admin
         volumes:
