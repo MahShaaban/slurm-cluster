@@ -1,0 +1,9 @@
+#%Module1.0
+## bcftools modulefile
+proc ModulesHelp { } {
+    puts stderr "BCFtools - utilities for variant calling and manipulating VCFs and BCFs"
+}
+
+module-whatis "BCFtools"
+
+prepend-path PATH /usr/bin
