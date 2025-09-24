@@ -38,6 +38,12 @@ RUN /etc/src/install-modules.sh
 RUN mkdir -p /etc/modulefiles/bcftools
 COPY --chown=1000:1000 --chmod=755 modulefiles/bcftools/1.10.2 /etc/modulefiles/bcftools/1.10.2
 
+# Install Nextflow
+RUN apt update -y && apt install -y openjdk-17-jre
+RUN curl -s https://get.nextflow.io | bash
+RUN mv nextflow /usr/local/bin/
+RUN chmod +x /usr/local/bin/nextflow
+
 EXPOSE 6817 6818 6819 3306 
 
 COPY --chown=1000:1000 --chmod=755 docker-entrypoint.sh /etc/slurm-llnl/docker-entrypoint.sh
