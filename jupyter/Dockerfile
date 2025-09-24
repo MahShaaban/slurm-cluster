@@ -22,4 +22,6 @@ ENV SHELL bash
 
 RUN apt install libopenmpi-dev -y && pip3 install mpi4py
 
-ENTRYPOINT ["/etc/slurm-llnl/docker-entrypoint.sh"]
+COPY --chown=1000:1000 --chmod=755 docker-entrypoint.sh /etc/slurm-llnl/docker-entrypoint.sh
+WORKDIR /home/admin
+ENTRYPOINT ["sh", "/etc/slurm-llnl/docker-entrypoint.sh"]
