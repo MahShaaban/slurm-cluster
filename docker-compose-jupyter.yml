@@ -54,4 +54,8 @@ services:
                 - slurmmaster
 volumes:
         shared-vol:
-
+          driver: local
+          driver_opts:
+            o: bind
+            type: none
+            device: ${WD}
