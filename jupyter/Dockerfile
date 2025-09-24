@@ -9,9 +9,9 @@ RUN apt install sudo -y && apt install python3.9 python3-pip -y && useradd -m ad
 RUN apt update -y && apt install npm nodejs -y && npm install -g configurable-http-proxy && pip3 install jupyterlab==2.1.2 && pip3 install jupyterlab_slurm 
 RUN pip3 install jupyterlab-slurm
 
-COPY slurm.conf /etc/slurm-llnl/
-COPY cgroup.conf /etc/slurm-llnl/
-COPY docker-entrypoint.sh /etc/slurm-llnl/
+COPY --chown=1000:1000 --chmod=755 slurm.conf /etc/slurm-llnl/
+COPY --chown=1000:1000 --chmod=755 cgroup.conf /etc/slurm-llnl/
+COPY --chown=1000:1000 --chmod=755 docker-entrypoint.sh /etc/slurm-llnl/
 
 WORKDIR /home/admin
 

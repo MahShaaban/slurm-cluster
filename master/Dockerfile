@@ -8,8 +8,8 @@ RUN apt install sudo -y && apt install python3.9 python3-pip -y && useradd -m ad
 
 RUN apt update -y && apt install libopenmpi-dev -y && pip3 install mpi4py
 
-COPY slurm.conf /etc/slurm-llnl/
-COPY cgroup.conf /etc/slurm-llnl/
+COPY --chown=1000:1000 --chmod=755 slurm.conf /etc/slurm-llnl/
+COPY --chown=1000:1000 --chmod=755 cgroup.conf /etc/slurm-llnl/
 
 # Install dependencies
 RUN apt-get update -y \
