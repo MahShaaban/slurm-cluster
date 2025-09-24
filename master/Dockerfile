@@ -31,8 +31,7 @@ RUN ln -s /usr/share/Modules/init/profile.csh /etc/profile.d/modules.csh
 RUN echo "if ! shopt -q login_shell; then . /usr/share/Modules/init/bash; fi" >> /etc/bash.bashrc
 
 # Install modules
-COPY ./install-modules.sh /etc/src/install-modules.sh
-RUN chmod +x /etc/src/install-modules.sh
+COPY --chown=1000:1000 --chmod=755 ./install-modules.sh /etc/src/install-modules.sh
 RUN /etc/src/install-modules.sh
 
 # Add modulefiles for installed software
