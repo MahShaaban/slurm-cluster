@@ -37,7 +37,7 @@ RUN /etc/src/install-modules.sh
 
 # Add modulefiles for installed software
 RUN mkdir -p /etc/modulefiles/bcftools
-COPY --chown=1000:1000 --chmod=755 modulefiles/bcftools/1.0 /etc/modulefiles/bcftools/1.0
+COPY --chown=1000:1000 --chmod=755 modulefiles/bcftools/1.10.2 /etc/modulefiles/bcftools/1.10.2
 
 EXPOSE 6817 6818 6819 3306 
 
